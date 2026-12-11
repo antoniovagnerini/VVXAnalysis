@@ -63,7 +63,7 @@ for res_dir in "$res_dir_full" ; do
         $VZGsystematics -A VZGAnalyzer --log $loglevel -r SR2P -y $year -i "${res_dir}"
 
         printf "\n### Prepare Histo Combine %s year=%s ###\n" "$res_name" $year
-	$prepareHistoCombine --log $loglevel -r SR2P -y $year -i "${res_dir}" -o histogramsForCombine_"${res_name}"
+	$prepareHistoCombine --log $loglevel -r SR2P -y $year -i "${res_dir}" -o histogramsForCombine_"${res_name}" --cap-rel-stat DYJetsToLL_M50=0.05
 
 	printf "\n### Make datacards %s year=%s ###\n" "$res_name" $year
 

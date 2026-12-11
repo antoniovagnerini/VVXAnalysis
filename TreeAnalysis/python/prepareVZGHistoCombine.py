@@ -86,9 +86,11 @@ def main():
     parser.add_argument('-v', '--verbose'  , dest='verbosity', action='count', default=1, help='Increase the verbosity level')
     parser.add_argument('-q', '--quiet'    , dest='verbosity', action='store_const', const=0)
     parser.add_argument(      '--mcset'    , default='pow', choices=['mad', 'pow'], help='Monte Carlo Set, pow for Powheg, mad for amcatnlo (default: %(default)s)')
+    parser.add_argument(      '--cap-rel-stat', nargs='*', default=[], metavar='SAMPLE=VALUE', help='Cap the relative statistical error of the nominal histograms of SAMPLE at VALUE (e.g. DYJetsToLL_M50=0.05, the DY control-region uncertainty)')
     parser.add_argument('--log', dest='loglevel', metavar='LEVEL', default='WARNING', help='Level for the python logging module. Can be either a mnemonic string like DEBUG, INFO or WARNING or an integer (lower means more verbose).')
     args = parser.parse_args()
     args.unblind = not args.blind
+    cap_rel_stat = {k: float(v) for k, v in (item.split('=') for item in args.cap_rel_stat)}
 
     loglevel = args.loglevel.upper() if not args.loglevel.isdigit() else int(args.loglevel)
     logging.basicConfig(format='%(levelname)s:%(module)s:%(funcName)s: %(message)s', level=loglevel)
@@ -189,6 +191,9 @@ def main():
                         h.SetName(out_name %(sample))
                         kfactor = files_info_region.get(sample, {}).get('kfactor', 1.)
                         h.Scale(kfactor)
+                        if(syst == 'central' and sample in cap_rel_stat):
+                            for i in range(1, h.GetNbinsX()+1):
+                                h.SetBinError(i, min(h.GetBinError(i), cap_rel_stat[sample]*abs(h.GetBinContent(i))))
                         h.Write()
                         ok_retrieved.append( {'file':file_in.GetName(), 'variable':variable})
                         if(syst == 'central'):  # Save bin edges in case we need it
