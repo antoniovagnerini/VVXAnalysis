@@ -142,9 +142,10 @@ QGScaleFactor getQGSF(bool isMC, double qvg_score, double eta, double pt, int ab
   if(isMC){
     try {
       auto corr = cset->at("deepJet_shape");  // standard name in the json
-      sf.central = corr->evaluate({"central", wp, qvg_score, absFlav, eta, pt});
-      sf.up      = corr->evaluate({"up",      wp, qvg_score, absFlav, eta, pt});
-      sf.down    = corr->evaluate({"down",    wp, qvg_score, absFlav, eta, pt});
+      const double abseta = std::abs(eta);  // the json is binned in |eta|
+      sf.central = corr->evaluate({"central", wp, qvg_score, absFlav, abseta, pt});
+      sf.up      = corr->evaluate({"up",      wp, qvg_score, absFlav, abseta, pt});
+      sf.down    = corr->evaluate({"down",    wp, qvg_score, absFlav, abseta, pt});
     } catch (std::exception &e) {
       std::cerr << "Error evaluating QG SF: " << e.what() << std::endl;
     }
@@ -1989,15 +1990,11 @@ void VZGAnalyzer::fillFeatTree(FeatList &list, bool &passingPresel )
   //---miniblock for qvg sf attempt---//
   double J0qvg= recoV.daughter(0).deepFlavour().probuds/(recoV.daughter(0).deepFlavour().probuds + recoV.daughter(0).deepFlavour().probg);
   double J1qvg= recoV.daughter(1).deepFlavour().probuds/(recoV.daughter(1).deepFlavour().probuds + recoV.daughter(1).deepFlavour().probg);
-  int absFlavor=0;
       
-  if(isSigSample) absFlavor=1;
-  else if(isDYSample) absFlavor=21;
-  else if(isZGSample) absFlavor=0;
-  else absFlavor=5;
+  // QG SF per jet, from its parton flavour (|flavour|: 0 unmatched, 1-3 light, 4-5 heavy, 21 gluon)
       
-  QGScaleFactor J0qvgSF = getQGSF(theSampleInfo.isMC(), J0qvg, recoV.daughter(0).eta(), recoV.daughter(0).pt(), absFlavor, "M");
-  QGScaleFactor J1qvgSF = getQGSF(theSampleInfo.isMC(), J1qvg, recoV.daughter(1).eta(), recoV.daughter(1).pt(), absFlavor, "M");
+  QGScaleFactor J0qvgSF = getQGSF(theSampleInfo.isMC(), J0qvg, recoV.daughter(0).eta(), recoV.daughter(0).pt(), std::abs(recoV.daughter(0).mcPartonFlavour()), "M");
+  QGScaleFactor J1qvgSF = getQGSF(theSampleInfo.isMC(), J1qvg, recoV.daughter(1).eta(), recoV.daughter(1).pt(), std::abs(recoV.daughter(1).mcPartonFlavour()), "M");
   /*  
   double J0qgTagSF    = J0qvgSF.central;
   double J1qgTagSF    = J1qvgSF.central;
@@ -2951,7 +2948,6 @@ void VZGAnalyzer::printHistos(uint i, std::string histoType, phys::Boson<phys::J
     //---miniblock for qvg sf attempt---//
     double J0qvg= recoV.daughter(0).deepFlavour().probuds/(recoV.daughter(0).deepFlavour().probuds + recoV.daughter(0).deepFlavour().probg);
     double J1qvg= recoV.daughter(1).deepFlavour().probuds/(recoV.daughter(1).deepFlavour().probuds + recoV.daughter(1).deepFlavour().probg);
-    int absFlavor=0;
 
     double DFqJ0 = recoV.daughter(0).deepFlavour().probuds;
     double DFgJ1 = recoV.daughter(1).deepFlavour().probg;
@@ -2959,13 +2955,10 @@ void VZGAnalyzer::printHistos(uint i, std::string histoType, phys::Boson<phys::J
     theHistograms->fill("J0qvg raw - btv", "J0qvg raw - btv" , 40, -1, 1,  DFqJ0 - J0qvg, theWeight*rewgt*PhEffSF*LumiSF);
 
     
-    if(isSigSample) absFlavor=1;
-    else if(isDYSample) absFlavor=21;
-    else if(isZGSample) absFlavor=0;
-    else absFlavor=5;
+    // QG SF per jet, from its parton flavour (|flavour|: 0 unmatched, 1-3 light, 4-5 heavy, 21 gluon)
     
-    QGScaleFactor J0qvgSF = getQGSF(theSampleInfo.isMC(), J0qvg, recoV.daughter(0).eta(), recoV.daughter(0).pt(), absFlavor, "M");
-    QGScaleFactor J1qvgSF = getQGSF(theSampleInfo.isMC(), J1qvg, recoV.daughter(1).eta(), recoV.daughter(1).pt(), absFlavor, "M");
+    QGScaleFactor J0qvgSF = getQGSF(theSampleInfo.isMC(), J0qvg, recoV.daughter(0).eta(), recoV.daughter(0).pt(), std::abs(recoV.daughter(0).mcPartonFlavour()), "M");
+    QGScaleFactor J1qvgSF = getQGSF(theSampleInfo.isMC(), J1qvg, recoV.daughter(1).eta(), recoV.daughter(1).pt(), std::abs(recoV.daughter(1).mcPartonFlavour()), "M");
     
     double qgTagSF    = J0qvgSF.central*J1qvgSF.central;
     double qgTagSF_up = J0qvgSF.up     *J1qvgSF.up     ;
