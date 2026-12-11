@@ -253,6 +253,7 @@ def main():
     parser.add_argument('-r', '--region', default='SR4P', help='Default: %(default)s')
     parser.add_argument('-A', '--analyzer' , default='VVGammaAnalyzer', help='Name of the analyzer, used to compose the path of the input files')
     parser.add_argument('-S', '--syst-regex', default='.+', type=re.compile, help='Filter systematics with a regular expression')
+    parser.add_argument('--extra-samples', nargs='*', default=['VZG'], help='Samples to process in addition to those of VZGsamplesByRegion (default: %(default)s)')
     parser.add_argument('--log', dest='loglevel', metavar='LEVEL', default='INFO')
     args = parser.parse_args()
 
@@ -301,6 +302,9 @@ def main():
 
         for sample in getVZGSamplesByRegion(args.region, 'pow', method):
             file_list.update(sample['files'])
+    # The datacard uses the merged signal (VZG = WZG + ZZG), which samplesByRegion
+    # lists as separate samples: compute its systematics too
+    file_list.update(args.extra_samples)
     logging.info('file list: %s', file_list)
     
     #logging.info('file list: %s', file_list)
