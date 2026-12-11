@@ -75,6 +75,7 @@ shapes * * {path} $CHANNEL/$PROCESS $CHANNEL/$PROCESS_$SYSTEMATIC
 {systematics}
 
 {groups}
+{autoMCStats}
 '''
 
 
@@ -507,6 +508,10 @@ def main(args):
             groups.setdefault('datadr', []).append(syst_fullname)
     groups_s = '\n'.join( ['%s group = %s'%(k, ' '.join(v)) for k,v in groups.items()] )
 
+    # Bin-by-bin MC statistical uncertainties (Barlow-Beeston lite), e.g. "autoMCStats": [10, 0, 1]
+    autoMCStats = config.get('autoMCStats')
+    autoMCStats_s = '%s autoMCStats %s' %(observables[0][0], ' '.join(str(v) for v in autoMCStats)) if autoMCStats else ''
+
 
     ### Open template ###
     if(args.template is not None):
@@ -524,7 +529,8 @@ def main(args):
         bins=df_bin.to_string(header=False),
         processes=df_rate.to_string(header=False),
         systematics='#'+df_syst.to_string(),
-        groups=groups_s
+        groups=groups_s,
+        autoMCStats=autoMCStats_s
     )
 
     ### Write card ###
