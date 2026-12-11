@@ -211,7 +211,7 @@ def main():
         for _, handler in files_in.items():
             handler.Close()
 
-    if(args.verbosity >= 1):
+    if(args.verbosity >= 1 and not_retrieved):
         files_prob = { e['file'] for e in not_retrieved }  # set()
         max_len = max([len(f) for f in files_prob])
         format_str = 'From file {:%d.%ds} could not retrieve {:d}/{:d} plots' % (max_len, max_len)
