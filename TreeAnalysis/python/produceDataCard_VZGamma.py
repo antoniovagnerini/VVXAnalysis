@@ -108,7 +108,8 @@ def format_lnN(value):
         elif( up*dn > 0 or asymmetry > LNN_ASYMM_THR ):
             return '{:f}/{:f}'.format(1+dn, 1+up)
         else:
-            return '{:f}'.format(1 + symmetric)
+            # opposite-sign up/down: keep the sign of the up variation (kappa < 1 if the yield decreases with "up")
+            return '{:f}'.format(1 + (up-dn)/2)
         
 
 def getBinName(region, observable):
