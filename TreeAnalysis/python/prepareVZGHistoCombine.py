@@ -107,7 +107,7 @@ def main():
             logging.warning('Skipping non-existent dir: '+path_in)
             continue
 
-        samples_region = set([ d.rstrip('.root') for d in os.listdir(path_in) if not skipsample(d) ])
+        samples_region = set([ os.path.splitext(d)[0] for d in os.listdir(path_in) if not skipsample(d) ])
         samples_info_region = {}
         for predType in ('fullMC', 'lepCR', 'phoCR'):
             try:
