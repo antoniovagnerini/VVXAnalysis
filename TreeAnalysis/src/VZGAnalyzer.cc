@@ -3066,16 +3066,16 @@ void VZGAnalyzer::printHistos(uint i, std::string histoType, phys::Boson<phys::J
       double eleEff_w=0., muoEff_w=0.;
       eleEff_w  = Z->eleEffSFUnc()/Z->efficiencySF();
       muoEff_w  = Z->muoEffSFUnc()/Z->efficiencySF();
-      theHistograms->fill("SYS_BDTScore_electronEff_Up"  , "SYS_BDTScore_electronEff_Up"   , binEdges,  VZGMVAScore, theWeight*rewgt*qgTagSF*(1 + eleEff_w)*LumiSF);
-      theHistograms->fill("SYS_BDTScore_electronEff_Down", "SYS_BDTScore_electronEff_Down" , binEdges,  VZGMVAScore, theWeight*rewgt*qgTagSF*(1 - eleEff_w)*LumiSF);
-      theHistograms->fill("SYS_BDTScore_muonEff_Up"  , "SYS_BDTScore_muonEff_Up"   , binEdges,  VZGMVAScore, theWeight*rewgt*qgTagSF*(1 + muoEff_w)*LumiSF);
-      theHistograms->fill("SYS_BDTScore_muonEff_Down", "SYS_BDTScore_muonEff_Down" , binEdges,  VZGMVAScore, theWeight*rewgt*qgTagSF*(1 - muoEff_w)*LumiSF);
+      theHistograms->fill("SYS_BDTScore_electronEff_Up"  , "SYS_BDTScore_electronEff_Up"   , binEdges,  VZGMVAScore, theWeight*rewgt*qgTagSF*PhEffSF*(1 + eleEff_w)*LumiSF);
+      theHistograms->fill("SYS_BDTScore_electronEff_Down", "SYS_BDTScore_electronEff_Down" , binEdges,  VZGMVAScore, theWeight*rewgt*qgTagSF*PhEffSF*(1 - eleEff_w)*LumiSF);
+      theHistograms->fill("SYS_BDTScore_muonEff_Up"  , "SYS_BDTScore_muonEff_Up"   , binEdges,  VZGMVAScore, theWeight*rewgt*qgTagSF*PhEffSF*(1 + muoEff_w)*LumiSF);
+      theHistograms->fill("SYS_BDTScore_muonEff_Down", "SYS_BDTScore_muonEff_Down" , binEdges,  VZGMVAScore, theWeight*rewgt*qgTagSF*PhEffSF*(1 - muoEff_w)*LumiSF);
 
       theHistograms->fill("SYS_BDTScore_puWeight_Up"  , "SYS_BDTScore_puWeight_Up"   , binEdges,  VZGMVAScore, (theSampleInfo.puWeightUncUp()/theSampleInfo.puWeight())*theWeight*rewgt*qgTagSF*PhEffSF*LumiSF);
       theHistograms->fill("SYS_BDTScore_puWeight_Down", "SYS_BDTScore_puWeight_Down" , binEdges,  VZGMVAScore, (theSampleInfo.puWeightUncDn()/theSampleInfo.puWeight())*theWeight*rewgt*qgTagSF*PhEffSF*LumiSF);
       
-      theHistograms->fill("SYS_BDTScore_ZXreweighting_Up"  , "SYS_BDTScore_ZXreweighting_Up"   , binEdges,  VZGMVAScore, theWeight*qgTagSF*(rewgt+rewErr)*LumiSF);
-      theHistograms->fill("SYS_BDTScore_ZXreweighting_Down", "SYS_BDTScore_ZXreweighting_Down" , binEdges,  VZGMVAScore, theWeight*qgTagSF*(rewgt-rewErr)*LumiSF);
+      theHistograms->fill("SYS_BDTScore_ZXreweighting_Up"  , "SYS_BDTScore_ZXreweighting_Up"   , binEdges,  VZGMVAScore, theWeight*qgTagSF*PhEffSF*(rewgt+rewErr)*LumiSF);
+      theHistograms->fill("SYS_BDTScore_ZXreweighting_Down", "SYS_BDTScore_ZXreweighting_Down" , binEdges,  VZGMVAScore, theWeight*qgTagSF*PhEffSF*(rewgt-rewErr)*LumiSF);
 
       //________subBlock_for_altVar_________//
       if(VZGMVAScore >= BDT_CUT && VZGMVAScore <= 1.){
@@ -3094,10 +3094,10 @@ void VZGAnalyzer::printHistos(uint i, std::string histoType, phys::Boson<phys::J
 	theHistograms->fill("SYS_mll_L1Prefiring_Up"  , "SYS_mll_L1Prefiring_Up"   , mll_binEdges,    Z->mass(), (theSampleInfo.L1PrefiringWeightUp()/theSampleInfo.L1PrefiringWeight())*theWeight*rewgt*PhEffSF*LumiSF);
 	theHistograms->fill("SYS_mll_L1Prefiring_Down", "SYS_mll_L1Prefiring_Down" , mll_binEdges,    Z->mass(), (theSampleInfo.L1PrefiringWeightDn()/theSampleInfo.L1PrefiringWeight())*theWeight*rewgt*PhEffSF*LumiSF);
 
-	theHistograms->fill("SYS_mll_electronEff_Up"  , "SYS_mll_electronEff_Up"   , mll_binEdges,  Z->mass(), theWeight*rewgt*(1 + eleEff_w)*LumiSF);
-	theHistograms->fill("SYS_mll_electronEff_Down", "SYS_mll_electronEff_Down" , mll_binEdges,  Z->mass(), theWeight*rewgt*(1 - eleEff_w)*LumiSF);
-	theHistograms->fill("SYS_mll_muonEff_Up"  , "SYS_mll_muonEff_Up"   , mll_binEdges,  Z->mass(), theWeight*rewgt*(1 + muoEff_w)*LumiSF);
-	theHistograms->fill("SYS_mll_muonEff_Down", "SYS_mll_muonEff_Down" , mll_binEdges,  Z->mass(), theWeight*rewgt*(1 - muoEff_w)*LumiSF);
+	theHistograms->fill("SYS_mll_electronEff_Up"  , "SYS_mll_electronEff_Up"   , mll_binEdges,  Z->mass(), theWeight*rewgt*PhEffSF*(1 + eleEff_w)*LumiSF);
+	theHistograms->fill("SYS_mll_electronEff_Down", "SYS_mll_electronEff_Down" , mll_binEdges,  Z->mass(), theWeight*rewgt*PhEffSF*(1 - eleEff_w)*LumiSF);
+	theHistograms->fill("SYS_mll_muonEff_Up"  , "SYS_mll_muonEff_Up"   , mll_binEdges,  Z->mass(), theWeight*rewgt*PhEffSF*(1 + muoEff_w)*LumiSF);
+	theHistograms->fill("SYS_mll_muonEff_Down", "SYS_mll_muonEff_Down" , mll_binEdges,  Z->mass(), theWeight*rewgt*PhEffSF*(1 - muoEff_w)*LumiSF);
 
       }
       /*
