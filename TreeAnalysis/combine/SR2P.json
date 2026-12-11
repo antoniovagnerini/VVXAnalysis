@@ -16,7 +16,7 @@
         "skip-if-signal": ["QCDscale", "PDFVar"],
         "theory": ["QCDscale", "PDFVar","alphas"],
         "datadriven": [],
-        "split-by-sample-group": [], 
+        "split-by-sample-group": ["QCDscale", "PDFVar"],
         "_end":[]
     }
 }
