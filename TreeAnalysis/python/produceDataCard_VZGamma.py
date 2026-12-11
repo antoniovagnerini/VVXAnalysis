@@ -257,8 +257,8 @@ def main(args):
     logging.info('writing card for %(year)s, %(region)s', vars(args))
 
     if(args.path is None):
-        # This is a temporary hack until I understand why combineCards.py mishandles relative paths
-        args.path = os.path.join('/eos/home-c/ctarrico/Frameworks/CMSSW_10_6_26/src/VVXAnalysis/TreeAnalysis', args.localpath)
+        # Absolute path, since combineCards.py mishandles relative paths
+        args.path = os.path.abspath(args.localpath)
 
     config = get_strategy_config(args.config_file)
 
