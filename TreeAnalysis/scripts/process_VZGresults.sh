@@ -40,14 +40,14 @@ res_dir_full="${1%/}"
 if $dryrun ; then
     prepareHistoCombine="echo python/prepareHistoCombine.py"
     VZGsystematics="echo python/VZGsystematics.py"
-    produceDataCard_VZG="echo python/produceDataCard_VZG.py"
+    produceDataCard_VZG="echo python/produceDataCard_VZGamma.py"
     MV="echo mv"
     CP="echo cp"
     MKDIR="echo mkdir"
 else
     prepareHistoCombine=python/prepareVZGHistoCombine.py
     VZGsystematics=python/VZGsystematics.py
-    produceDataCard_VZG=python/produceDataCard_VZG.py
+    produceDataCard_VZG=python/produceDataCard_VZGamma.py
     MV=mv
     CP=cp
     MKDIR=mkdir
