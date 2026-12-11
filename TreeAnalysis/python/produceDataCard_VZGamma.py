@@ -482,7 +482,7 @@ def main(args):
     type_column.append('lnN')
     df_syst.loc['CMS_lumi_13TeV_correlated'] = pd.Series({ sample: (lumi_correlated   if sample not in config['data-driven'] else 0) for sample in df_syst.columns })
     type_column.append('lnN')
-    if(args.year in ('2017', '2018')):
+    if(lumi_1718 > 0):  # 2017, 2018 and the Run-2 combination
         df_syst.loc['CMS_lumi_13TeV_1718']   = pd.Series({ sample: (lumi_1718         if sample not in config['data-driven'] else 0) for sample in df_syst.columns })
         type_column.append('lnN')
 
