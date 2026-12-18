@@ -122,6 +122,35 @@ double CRZsupMassCut = 100;
 
 static TMVA::Reader* reader = nullptr;
 
+// 2-fold XGBoost BDT without HT (v5/v6), exported by bdt_retrain/export_xgb.py.
+// Enabled by env VZG_XGB_MODEL=<txt>; fold = floor(100*ptGamma) % 2 (model k was trained on the other fold).
+#include <fstream>
+#include <cstdlib>
+namespace v5xgb {
+  struct Node { int l, r, f; float thr; double v; };
+  struct Forest { double base = 0; std::vector<std::vector<Node>> trees; };
+  static std::vector<Forest> folds; static bool loaded = false, enabled = false;
+  static void load() {
+    loaded = true; const char* path = std::getenv("VZG_XGB_MODEL"); if (!path) return;
+    std::ifstream in(path); if (!in) { std::cerr << "v5xgb: cannot open " << path << std::endl; std::exit(5); }
+    int nf, nfeat; in >> nf >> nfeat; folds.resize(nf);
+    for (int k = 0; k < nf; ++k) {
+      std::string w; int kk, nt; in >> w >> kk >> folds[k].base >> nt; folds[k].trees.resize(nt);
+      for (int t = 0; t < nt; ++t) {
+        int nn; in >> w >> nn; auto& tr = folds[k].trees[t]; tr.resize(nn);
+        for (auto& n : tr) in >> n.l >> n.r >> n.f >> n.thr >> n.v;
+      }
+    }
+    if (!in) { std::cerr << "v5xgb: bad model file " << path << std::endl; std::exit(6); }
+    enabled = true; std::cout << "v5xgb: loaded " << path << " (" << nf << " folds)" << std::endl;
+  }
+  static double eval(const float* x, float ptGamma) {
+    const Forest& F = folds[static_cast<long long>(std::floor(100. * static_cast<double>(ptGamma))) % 2];
+    double m = F.base;
+    for (const auto& tr : F.trees) { int i = 0; while (tr[i].l >= 0) i = (x[tr[i].f] < tr[i].thr) ? tr[i].l : tr[i].r; m += tr[i].v; }
+    return 2. / (1. + std::exp(-m)) - 1.;
+  }
+}
 // STUDY (RWT): per-event tree of BDT inputs in the reweighting regions (wp80 and wp90-not-wp80 photons)
 static TTree* gRWTree = nullptr;
 static int   rwt_cat, rwt_reg, rwt_idx, rwt_nJ;
@@ -785,7 +814,12 @@ double VZGAnalyzer::VZGMVAScoreEval(phys::Boson<phys::Jet> recoV, phys::Jet reco
     feat_recoVMass = mjjScaled_JUncDn;
   }
 
-  VZGMVAScore = reader->EvaluateMVA("BDT");
+  if (!v5xgb::loaded) v5xgb::load();
+  if (v5xgb::enabled) {
+    const float x[14] = {feat_ptJ1, feat_ptjj, feat_ptGamma, feat_mllG, feat_deltaR_J0Gamma, feat_deltaR_J1Gamma, feat_dPhiZG,
+                         feat_recoVMass, feat_dRLG, feat_PhMVAId, feat_J0Girth, feat_J1Girth, feat_j0_btagDeepFlavQG, feat_j1_btagDeepFlavQG};
+    VZGMVAScore = v5xgb::eval(x, feat_ptGamma);
+  } else VZGMVAScore = reader->EvaluateMVA("BDT");
 
   return VZGMVAScore;/*  if(!isForDFsys)  return VZGMVAScore;  
   //old version of unc on DFscore
