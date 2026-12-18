@@ -19,6 +19,7 @@
 #include <TString.h>
 
 #include <algorithm>
+#include <cstdlib>
 
 #include <boost/lexical_cast.hpp>
 #include <boost/foreach.hpp>
@@ -447,6 +448,21 @@ void EventAnalyzer::loop(const std::string outputfile){
 
 
   Long64_t nentries = maxNumEvents_ > 0 ? maxNumEvents_ : theTree->GetEntries();  
+  // ---- split one input over several jobs ----
+  // VZG_NPIECES=N VZG_PIECE=i (0..N-1) loops over entries [i*n/N, (i+1)*n/N).
+  // Normalisation comes from the bookkeeping tree, so the pieces simply add up.
+  Long64_t firstEntry = 0;
+  if(const char* np = std::getenv("VZG_NPIECES")){
+    Long64_t N = atoll(np);
+    const char* ip = std::getenv("VZG_PIECE");
+    Long64_t i = ip ? atoll(ip) : 0;
+    if(N > 1 && i >= 0 && i < N){
+      Long64_t n = std::min<Long64_t>(nentries, theTree->GetEntries());
+      firstEntry = n*i/N;
+      nentries   = n*(i+1)/N;
+      std::cout << "VZG_PIECE " << i << "/" << N << ": entries [" << firstEntry << ", " << nentries << ")" << std::endl;
+    }
+  }
 
   begin();//CT: add here theFeatTree implementation
 
@@ -460,7 +476,7 @@ void EventAnalyzer::loop(const std::string outputfile){
   bool isPreselected = false;
   if(doFeats_) InitOut(myFeatList, myFeatTree);
   
-  for (Long64_t jentry=0; jentry<nentries; ++jentry) {
+  for (Long64_t jentry=firstEntry; jentry<nentries; ++jentry) {
     Long64_t ientry = LoadTree(jentry);
     if (ientry < 0) break;
     if (!GetEntry(jentry)) continue;
