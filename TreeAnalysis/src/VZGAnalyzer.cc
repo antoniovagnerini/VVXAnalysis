@@ -6,6 +6,7 @@
 #include "VVXAnalysis/Commons/interface/GenVBHelper.h"
 
 #include <TFile.h>
+#include <TTree.h>
 #include <TMVA/Reader.h>
 
 #include "correction.h"
@@ -21,6 +22,7 @@
 #include <boost/assign/std/vector.hpp>
 
 #include <functional>
+#include <tuple>
 #include <map>
 
 using namespace boost::assign;
@@ -119,6 +121,14 @@ double CRZinfMassCut = 80;
 double CRZsupMassCut = 100;
 
 static TMVA::Reader* reader = nullptr;
+
+// STUDY (RWT): per-event tree of BDT inputs in the reweighting regions (wp80 and wp90-not-wp80 photons)
+static TTree* gRWTree = nullptr;
+static int   rwt_cat, rwt_reg, rwt_idx, rwt_nJ;
+static float rwt_w, rwt_rw, rwt_bdt, rwt_mll, rwt_ptZ, rwt_mllg, rwt_dRlg, rwt_in[15];
+// STUDY (RW): m_jj sidebands flagged by the nominal Reconstruct: 1 = best pair in 30-50 GeV, 2 = in 120-200 GeV
+static int gSBSide = 0;
+static phys::Boson<phys::Jet> gSBCand;
 
 static float feat_dRLG, feat_recoVMass, feat_mllG, feat_PhMVAId, feat_J1Girth, feat_ptJ1, feat_ptjj, feat_HT, feat_J0Girth, feat_deltaR_J0Gamma, feat_deltaR_J1Gamma, feat_ptGamma, feat_dPhiZG, feat_j0_btagDeepFlavQG, feat_j1_btagDeepFlavQG;//, feat_J0Puds, feat_J1PG;
 
@@ -318,6 +328,10 @@ bool KinematicsOKafterSys(phys::Particle p, float ptVaried, float ptThr,float et
 {
   if (fabs(p.eta()) < eta && fabs(ptVaried) > ptThr) return true;
   return false;
+}
+
+void writeRWTree(TFile& fout){ // STUDY (RWT): called from EventAnalyzer::loop after end(fout)
+  if(gRWTree){ fout.cd(); gRWTree->Write(); }
 }
 
 void VZGAnalyzer::begin(){
@@ -1351,6 +1365,110 @@ void VZGAnalyzer::analyze()
   PhotonSelection(&selectedphotons);
   //  std::cout<<"selected photons size "<<selectedphotons.size()<<std::endl;
 
+  // STUDY (RW): fills for re-deriving the DY / Zgamma reweighting in (reco Z pT x jet multiplicity).
+  // RW_<cat>_<reg>_<on|off>_<w0|w1|gen0> : TH2 BDT score x idx, idx = iZpT*4 + iNJ
+  //   cat T = SR photon (wp80), B = passes wp90 but not wp80, F = fails wp90;  reg SR (50<m_jj<120), SBlo (30-50), SBhi (120-200)
+  //   on/off = m_ll above/below 80 GeV;  w0 = no Z-pT weight, w1 = current Z-pT weight, gen0 = gen Z pT index, no Z-pT weight
+  //   MC split as in the card: DY without / Zgamma with a prompt gen photon, signal = IN_GENsignalDef
+  auto rwFill = [&](const std::string& reg, const phys::Boson<phys::Jet>& V, const phys::Photon& ph, int phCat){
+    if(!(Z->mass() > 60 && Z->mass() < 120)) return;
+    if(!(KinematicsOK(Z->daughter(0), 5., etacut) && KinematicsOK(Z->daughter(1), 5., etacut))) return;
+    // no lepton-photon dR cut: same selection as the card SR histogram (cut(1) && VBTopo==1); jet-photon dR > 0.4 is built into Reconstruct
+    if(theSampleInfo.isMC()){
+      if(isDYSample && promptPhExists) return;
+      if(isZGSample && !promptPhExists) return;
+      if(isSigSample && !IN_GENsignalDef()) return;
+    }
+    double w = theWeight*LumiSF;
+    if(theSampleInfo.isMC()){
+      const double phSF = phCat == 0 ? getPhotonEffSF_MVA(ph, Photon::MVAwp::wp80) : (phCat == 1 ? getPhotonEffSF_MVA(ph, Photon::MVAwp::wp90) : 1.);
+      const int absFl = isSigSample ? 1 : (isDYSample ? 21 : (isZGSample ? 0 : 5));
+      auto qv = [](const phys::Jet& jj){ const auto& d = jj.deepFlavour(); return d.probuds/(d.probuds + d.probg); };
+      QGScaleFactor s0 = getQGSF(true, qv(V.daughter(0)), V.daughter(0).eta(), V.daughter(0).pt(), absFl, "M");
+      QGScaleFactor s1 = getQGSF(true, qv(V.daughter(1)), V.daughter(1).eta(), V.daughter(1).pt(), absFl, "M");
+      w *= phSF*s0.central*s1.central;
+    }
+    int nJ = 0;
+    for(const auto& jt : *jets)
+      if(KinematicsOK(jt, ptcut, etacut) && physmath::deltaR(jt, ph) > dR_jetRatio_cut && jt.passLooseJetID()) ++nJ;
+    static const std::vector<double> zE = {0,25,50,75,100,125,150,200,250,300,400,650};
+    static std::vector<double> idxE; if(idxE.empty()) for(int k = 0; k <= 44; ++k) idxE.push_back(k);
+    auto idxOf = [&](double zpt){ int iz = 0; while(iz < 10 && zpt >= zE[iz+1]) ++iz; return iz*4 + std::min(std::max(nJ, 2), 5) - 2; };
+    std::vector<phys::Photon> phv{ph};
+    double sc = VZGMVAScoreEval(V, phys::Jet(), phv, 1, noJERCsys, false, 0);
+    sc = std::min(std::max(sc, binEdges.front() + 1e-6), binEdges.back() - 1e-6);
+    const std::string cat = phCat == 0 ? "T" : (phCat == 1 ? "B" : "F");
+    const std::string nm = "RW_" + cat + "_" + reg + (Z->mass() < 80 ? "_off" : "_on");
+    const double ix = idxOf(Z->pt()) + 0.5;
+    theHistograms->fill<TH2D>(nm + "_w0", nm + "_w0", binEdges, idxE, sc, ix, w);
+    theHistograms->fill<TH2D>(nm + "_w1", nm + "_w1", binEdges, idxE, sc, ix, w*(theSampleInfo.isMC() ? rewgt : 1.));
+    if(theSampleInfo.isMC() && genVBHelper_.ZtoChLep().size() > 0)
+      theHistograms->fill<TH2D>(nm + "_gen0", nm + "_gen0", binEdges, idxE, sc, idxOf(genVBHelper_.ZtoChLep()[0].pt()) + 0.5, w);
+    if(phCat <= 1){ // STUDY (RWT)
+      if(!gRWTree){
+        gRWTree = new TTree("rwTree", "BDT inputs in reweighting regions"); gRWTree->SetDirectory(nullptr);
+        gRWTree->Branch("cat", &rwt_cat, "cat/I"); gRWTree->Branch("reg", &rwt_reg, "reg/I");
+        gRWTree->Branch("idx", &rwt_idx, "idx/I"); gRWTree->Branch("nJ", &rwt_nJ, "nJ/I");
+        gRWTree->Branch("w", &rwt_w, "w/F"); gRWTree->Branch("rw", &rwt_rw, "rw/F"); gRWTree->Branch("bdt", &rwt_bdt, "bdt/F");
+        gRWTree->Branch("mll", &rwt_mll, "mll/F"); gRWTree->Branch("ptZ", &rwt_ptZ, "ptZ/F");
+        gRWTree->Branch("mllg", &rwt_mllg, "mllg/F"); gRWTree->Branch("dRlg_min", &rwt_dRlg, "dRlg_min/F");
+        gRWTree->Branch("in", rwt_in, "in[15]/F");
+      }
+      rwt_cat = phCat; rwt_reg = reg == "SBlo" ? 0 : (reg == "SR" ? 1 : 2); rwt_idx = (int)ix; rwt_nJ = nJ;
+      rwt_w = w; rwt_rw = theSampleInfo.isMC() ? rewgt : 1.; rwt_bdt = sc; rwt_mll = Z->mass(); rwt_ptZ = Z->pt();
+      rwt_mllg = (Z->p4() + ph.p4()).M();
+      rwt_dRlg = std::min(physmath::deltaR(Z->daughter(0), ph), physmath::deltaR(Z->daughter(1), ph));
+      const float in[15] = {feat_ptJ1, feat_ptjj, feat_ptGamma, feat_mllG, feat_deltaR_J0Gamma, feat_deltaR_J1Gamma, feat_dPhiZG,
+                            feat_recoVMass, feat_dRLG, feat_PhMVAId, feat_J0Girth, feat_J1Girth, feat_HT, feat_j0_btagDeepFlavQG, feat_j1_btagDeepFlavQG};
+      for(int k = 0; k < 15; ++k) rwt_in[k] = in[k];
+      gRWTree->Fill();
+    }
+    // STUDY (RW2): same fill split by min dR(lepton, photon) and by photon MVA value (barrel / endcap)
+    const std::string tail = cat + "_" + reg + (Z->mass() < 80 ? "_off" : "_on");
+    const double dRlg = std::min(physmath::deltaR(Z->daughter(0), ph), physmath::deltaR(Z->daughter(1), ph));
+    const int iD = dRlg < 0.4 ? 0 : (dRlg < 0.8 ? 1 : (dRlg < 1.5 ? 2 : 3));
+    const std::string nd = "RWD_d" + std::to_string(iD) + "_" + tail;
+    theHistograms->fill<TH2D>(nd + "_w0", nd + "_w0", binEdges, idxE, sc, ix, w);
+    theHistograms->fill<TH2D>(nd + "_w1", nd + "_w1", binEdges, idxE, sc, ix, w*(theSampleInfo.isMC() ? rewgt : 1.));
+    static const std::vector<double> mE = {-0.6, -0.26, -0.02, 0.14, 0.42, 0.6, 0.75, 0.9};
+    int iM = 0; while(iM < (int)mE.size() && ph.MVAvalue() >= mE[iM]) ++iM;
+    const std::string nmv = std::string("RWM_") + (ph.isBarrel() ? "b" : "e") + std::to_string(iM) + "_" + tail;
+    theHistograms->fill<TH2D>(nmv + "_w0", nmv + "_w0", binEdges, idxE, sc, ix, w);
+    theHistograms->fill<TH2D>(nmv + "_w1", nmv + "_w1", binEdges, idxE, sc, ix, w*(theSampleInfo.isMC() ? rewgt : 1.));
+    // STUDY (RWV, validation plots): kinematic variables x (Z pT, n_jets) index, same regions and weights;
+    // RWV_<var>_<cat>_<reg>_<on|off|fsrt>_<w0|w1>.  fsrt = CRZON_FSRT-like: m_ll > 85 and (m_llgamma < 100 or dR(l,gamma) < 0.4)
+    {
+      const double mllg = (Z->p4() + ph.p4()).M();
+      const double ptVZG = (Z->p4() + V.p4() + ph.p4()).Pt();
+      const double dphi = fabs(physmath::deltaPhi(Z->phi(), ph.phi()));
+      auto qgv = [](const phys::Jet& jj){ const auto& d = jj.deepFlavour(); const double s = d.probuds + d.probg; return s > 0 ? d.probuds/s : -0.05; };
+      const bool fsrt = Z->mass() > 85 && (mllg < 100 || dRlg < 0.4);
+      static const std::vector<double> eVZG = {0,20,40,60,80,100,130,160,200,300,500};
+      static const std::vector<double> eNJ = {1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5};
+      static const std::vector<double> eG = {20,30,40,50,65,80,100,130,170,250,400};
+      static const std::vector<double> eMVA = {-1,-0.8,-0.6,-0.4,-0.26,-0.1,-0.02,0.06,0.14,0.28,0.42,0.51,0.6,0.68,0.75,0.83,0.9,0.95,1.0};
+      static const std::vector<double> eDR = {0,0.2,0.4,0.6,0.8,1.0,1.5,2.0,2.5,3.0,4.0,6.0};
+      static const std::vector<double> eMLLG = {60,80,90,100,110,120,140,170,200,250,350,600};
+      static const std::vector<double> eDPHI = {0,0.4,0.8,1.2,1.6,2.0,2.4,2.8,3.1416};
+      static const std::vector<double> eMJJ = {30,40,50,60,70,80,90,100,110,120,140,160,200};
+      static const std::vector<double> eZPT = {0,25,50,75,100,125,150,200,250,300,400,650};
+      static const std::vector<double> eQG = {-0.1,0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0};
+      auto clip = [](double x, const std::vector<double>& e){ return std::min(std::max(x, e.front() + 1e-6), e.back() - 1e-6); };
+      const std::vector<std::tuple<std::string, const std::vector<double>*, double>> vars = {
+        {"ptVZG", &eVZG, ptVZG}, {"nJets", &eNJ, (double)std::min(nJ, 8)}, {"ptG", &eG, ph.pt()}, {"BDT", &binEdges, sc},
+        {"phMVA", &eMVA, ph.MVAvalue()}, {"dRlg", &eDR, dRlg}, {"mllg", &eMLLG, mllg}, {"dPhiZG", &eDPHI, dphi},
+        {"mjj", &eMJJ, V.mass()}, {"ptZ", &eZPT, Z->pt()}, {"qgJ1", &eQG, qgv(V.daughter(0))}, {"qgJ2", &eQG, qgv(V.daughter(1))}};
+      const double w1 = w*(theSampleInfo.isMC() ? rewgt : 1.);
+      std::vector<std::string> zcs = {Z->mass() < 80 ? "off" : "on"}; if(fsrt) zcs.push_back("fsrt");
+      for(const auto& zc : zcs)
+        for(const auto& [vn, ed, x] : vars){
+          const std::string h = "RWV_" + vn + "_" + cat + "_" + reg + "_" + zc;
+          theHistograms->fill<TH2D>(h + "_w0", h + "_w0", *ed, idxE, clip(x, *ed), ix, w);
+          theHistograms->fill<TH2D>(h + "_w1", h + "_w1", *ed, idxE, clip(x, *ed), ix, w1);
+        }
+    }
+  };
+
   bool isCR = false;
   if(selectedphotons.size()<1){
     if (IN_GENsignalDef()){
@@ -1387,6 +1505,11 @@ void VZGAnalyzer::analyze()
     mostEnergeticPhoton_2P1VL = selectedVLPhotons[0];
   
     VBTopo_2P1VL=Reconstruct(&recoV_2P1VL,&recoFJ_2P1VL,&haveGoodRECODiJetCand_2P1VL,&haveGoodRECOFJCand_2P1VL,&mostEnergeticPhoton_2P1VL, false, noJERCsys);
+    if(!mostEnergeticPhoton_2P1VL.passMVA(Photon::MVAwp::wp80)){ // STUDY (RW)
+      const int rwCat = mostEnergeticPhoton_2P1VL.passMVA(Photon::MVAwp::wp90) ? 1 : 2;
+      if(VBTopo_2P1VL == 1) rwFill("SR", recoV_2P1VL, mostEnergeticPhoton_2P1VL, rwCat);
+      else if(gSBSide > 0) rwFill(gSBSide == 1 ? "SBlo" : "SBhi", gSBCand, mostEnergeticPhoton_2P1VL, rwCat);
+    }
 
     if(inCR2P_1VL( recoV_2P1VL, recoFJ_2P1VL, selectedVLPhotons, VBTopo_2P1VL, VZGMVAScore) ){
       region = "CR2P_1VL";
@@ -1825,6 +1948,8 @@ void VZGAnalyzer::analyze()
   
   VBTopo=Reconstruct(&recoV,&recoFJ,&haveGoodRECODiJetCand,&haveGoodRECOFJCand,&mostEnergeticPhoton, true, noJERCsys);
   //if(VBTopo==-1) cout<<"FJTopo!"<<endl;
+  if(VBTopo == 1) rwFill("SR", recoV, mostEnergeticPhoton, 0); // STUDY (RW)
+  else if(gSBSide > 0) rwFill(gSBSide == 1 ? "SBlo" : "SBhi", gSBCand, mostEnergeticPhoton, 0);
 
   region="";
   isCR=false;
@@ -2353,6 +2478,7 @@ int VZGAnalyzer::Reconstruct(phys::Boson<phys::Jet> *V_JJCandidate, phys::Jet *V
   
   *haveGoodRECOFJCand=false;
   *haveGoodRECODiJetCand=false;
+  gSBSide = 0; // STUDY (RW)
   
   std::vector<phys::Jet> FJCand;
 
@@ -2410,6 +2536,11 @@ int VZGAnalyzer::Reconstruct(phys::Boson<phys::Jet> *V_JJCandidate, phys::Jet *V
 
     if(jetSystApplied.type==SystType::Nominal){
       *haveGoodRECODiJetCand=(DiJetsCand[0].mass()>50  &&   DiJetsCand[0].mass()<120);
+      if(!*haveGoodRECODiJetCand){ // STUDY (RW): m_jj sidebands
+        const double mSB = DiJetsCand[0].mass();
+        gSBSide = (mSB > 30 && mSB < 50) ? 1 : ((mSB > 120 && mSB < 200) ? 2 : 0);
+        if(gSBSide) gSBCand = DiJetsCand[0];
+      }
     }else{//if(isForSysUpDn!=0){
       double currentPeakDist_mDJCand=999.;
 

@@ -23,6 +23,7 @@
 
 #include <boost/lexical_cast.hpp>
 #include <boost/foreach.hpp>
+class TFile; void writeRWTree(TFile&); // STUDY (RWT), defined in VZGAnalyzer.cc
 #define foreach BOOST_FOREACH
 
 using std::cout;
@@ -515,6 +516,7 @@ void EventAnalyzer::loop(const std::string outputfile){
     fout.cd();
     
     end(fout);
+    writeRWTree(fout); // STUDY (RWT)
     theHistograms->write(fout);
     
     fout.Close();
