@@ -226,6 +226,18 @@ std::map<std::string, JesFunc> jesUncMap = {
 
 };
 
+// UL jet veto maps (JetMET review), from the jsonpog-integration payloads on CVMFS; the 2018 map includes HEM15/16
+static std::shared_ptr<correction::CorrectionSet> gVetoSet;
+static std::string gVetoTag;
+
+void loadJetVetoMap(int year, const std::string& subEra) {
+  const std::string era = year == 2016 ? std::string("2016") + subEra : std::to_string(year);
+  const std::string file = "/cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration/POG/JME/" + era + "_UL/jetvetomaps.json.gz";
+  gVetoTag = year == 2016 ? "Summer19UL16_V1" : (year == 2017 ? "Summer19UL17_V1" : "Summer19UL18_V1");
+  gVetoSet = correction::CorrectionSet::from_file(file);
+  std::cout << "JME: loaded jet veto map " << gVetoTag << " from " << file << std::endl;
+}
+
 void ScaleP4(TLorentzVector& p4, double ptScaled, double ptCentral){
   p4.Pz()*ptScaled/ptCentral;
   double px=p4.Px()*ptScaled/ptCentral;
@@ -364,6 +376,7 @@ void writeRWTree(TFile& fout){ // STUDY (RWT): called from EventAnalyzer::loop a
 }
 
 void VZGAnalyzer::begin(){
+  loadJetVetoMap(year, subEra_);
   
   reader = new TMVA::Reader("Color:Silent");
 
@@ -1243,6 +1256,27 @@ Bool_t VZGAnalyzer::cut(Int_t n, phys::Boson<phys::Jet> recoV, phys::Jet recoFJ,
 
 void VZGAnalyzer::analyze()
 { // It's the only member function running each event.
+  { // UL jet veto maps (2018 includes HEM15/16; data and MC): veto the event if a jet with loose ID and EM fraction < 0.9 is in a vetoed region
+    const auto vmap = gVetoSet->at(gVetoTag);
+    const std::string yr = std::to_string(year) + subEra_;
+    bool vetoed = false;
+    for (const auto& jt : *jets) {
+      if (!(jt.pt() > 15 && jt.passLooseJetID() && jt.chargedEmEnergyFraction() + jt.neutralEmEnergyFraction() < 0.9)) continue;
+      theHistograms->fill("JME_jet_etaphi_preveto_" + yr, "jets before veto;#eta;#phi", 100, -5.0, 5.0, 72, -M_PI, M_PI, jt.eta(), jt.phi(), theWeight*LumiSF);
+      const double e = jt.eta(), f = jt.phi();
+      if (vmap->evaluate({std::string("jetvetomap"), e, f}) > 0) vetoed = true;
+    }
+    theHistograms->fill("JME_veto_" + yr, "0 kept, 1 vetoed (unweighted)", 2, -0.5, 1.5, vetoed ? 1. : 0., 1.);
+    if (vetoed) return;
+    for (const auto& jt : *jets) {
+      if (!(jt.pt() > 15 && jt.passLooseJetID() && jt.chargedEmEnergyFraction() + jt.neutralEmEnergyFraction() < 0.9)) continue;
+      const double w = theWeight*LumiSF;
+      theHistograms->fill("JME_jet_etaphi_postveto_" + yr, "jets after veto;#eta;#phi", 100, -5.0, 5.0, 72, -M_PI, M_PI, jt.eta(), jt.phi(), w);
+      theHistograms->fill("JME_jet_pt_" + yr, "jet p_{T} after veto;p_{T} [GeV]", 50, 0., 500., jt.pt(), w);
+      theHistograms->fill("JME_jet_eta_" + yr, "jet #eta after veto;#eta", 50, -5.0, 5.0, jt.eta(), w);
+      theHistograms->fill("JME_jet_phi_" + yr, "jet #phi after veto;#phi", 36, -M_PI, M_PI, jt.phi(), w);
+    }
+  }
   //if(IsARunForMVAFeat) return;
   //bool isBkg=false;
   
