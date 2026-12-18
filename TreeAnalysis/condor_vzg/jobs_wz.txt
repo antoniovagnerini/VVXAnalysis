@@ -1,0 +1,8 @@
+2016preVFP WZTo2Q2L 19500 6.423 wz_nonprompt nonPrompt
+2016preVFP WZTo2Q2L 19500 6.423 wz_all all
+2016postVFP WZTo2Q2L 16800 6.423 wz_nonprompt nonPrompt
+2016postVFP WZTo2Q2L 16800 6.423 wz_all all
+2017 WZTo2Q2L 41480 6.423 wz_nonprompt nonPrompt
+2017 WZTo2Q2L 41480 6.423 wz_all all
+2018 WZTo2Q2L 59830 6.423 wz_nonprompt nonPrompt
+2018 WZTo2Q2L 59830 6.423 wz_all all

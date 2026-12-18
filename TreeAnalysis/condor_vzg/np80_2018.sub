@@ -1,0 +1,13 @@
+executable     = /afs/cern.ch/work/a/avagneri/VZG_standalone/np_merge/merge_and_run.sh
+arguments      = /afs/cern.ch/work/a/avagneri/VZG_standalone/wt_np80/TreeAnalysis 2018 2018UL $(sample) 59830 $(xsec) np80 nonPrompt
+output         = /afs/cern.ch/work/a/avagneri/VZG_standalone/VVXAnalysis/TreeAnalysis/condor_vzg/out_np80/np80_2018_$(sample).out
+error          = /afs/cern.ch/work/a/avagneri/VZG_standalone/VVXAnalysis/TreeAnalysis/condor_vzg/out_np80/np80_2018_$(sample).err
+log            = /afs/cern.ch/work/a/avagneri/VZG_standalone/VVXAnalysis/TreeAnalysis/condor_vzg/out_np80/condor.log
+request_memory = 4000
+request_disk   = 35GB
+priority       = 10
++JobFlavour    = "tomorrow"
+queue sample, xsec from (
+WZTo2Q2L 6.423
+ZZTo2Q2L 3.676
+)

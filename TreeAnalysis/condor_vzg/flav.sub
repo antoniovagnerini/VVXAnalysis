@@ -1,0 +1,10 @@
+executable     = /afs/cern.ch/work/a/avagneri/VZG_standalone/VVXAnalysis/TreeAnalysis/condor_vzg/run_vzg2.sh
+arguments      = $(ta) $(year) $(sample) $(lumi) $(xsec) $(tag)
+output         = /afs/cern.ch/work/a/avagneri/VZG_standalone/VVXAnalysis/TreeAnalysis/condor_vzg/out_flav/$(year)_$(sample).out
+error          = /afs/cern.ch/work/a/avagneri/VZG_standalone/VVXAnalysis/TreeAnalysis/condor_vzg/out_flav/$(year)_$(sample).err
+log            = /afs/cern.ch/work/a/avagneri/VZG_standalone/VVXAnalysis/TreeAnalysis/condor_vzg/out_flav/condor.log
+request_memory = 2000
++JobFlavour    = "tomorrow"
+ta  = /afs/cern.ch/work/a/avagneri/VZG_standalone/wt_flav/TreeAnalysis
+tag = flav
+queue year, sample, lumi, xsec from /afs/cern.ch/work/a/avagneri/VZG_standalone/VVXAnalysis/TreeAnalysis/condor_vzg/jobs_step1.txt

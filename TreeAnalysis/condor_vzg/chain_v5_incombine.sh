@@ -1,0 +1,12 @@
+set -e
+cd /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo
+./allshape_variant.sh /afs/cern.ch/work/a/avagneri/VZG_standalone/VVXAnalysis/TreeAnalysis/histogramsForCombine_v5/Run2/SR2P.root /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5 > /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5.allshape.log 2>&1 || { tail /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5.allshape.log; exit 1; }
+tail -1 /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5.allshape.log
+./reduced_shapes.sh /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5
+./smooth_fit.sh /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5 2
+cd /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5rw6 && python3 ../apply_rw.py /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5/SR2P_realdata_allshape.root SR2P_realdata_allshape.root ratios.npz /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5/card_smooth2.txt card_smooth2.txt
+cd /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo && ./variant_fit.sh /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5rw6 dysmooth 'DYJetsToLL_M50:*:smooth' 'ZGToLLG:alphas:smooth' '*:jet:smooth'
+cd /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo && { ./shape_only_theory.sh /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5rw6 dysmooth dysmooth_thso || true; }
+cd /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo && ./add_rwunc.sh /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5rw6 dysmooth_thso dysmooth_thso_rwu
+cd /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo && ./add_rwmethod.sh /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5rw6 dysmooth_thso_rwu dysmooth_thso_rwm
+cd /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo && ./bdt_range_scan2.sh /afs/cern.ch/work/a/avagneri/VVXAnalysis/TreeAnalysis/combine_fit/vvg_combo/vzg_allshape_v5rw6 dysmooth_thso_rwm 0 13

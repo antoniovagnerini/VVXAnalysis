@@ -1,0 +1,8 @@
+2016preVFP TTTo2L2Nu 19500 -1.000000 ttg_prompt prompt
+2016postVFP TTTo2L2Nu 16800 -1.000000 ttg_prompt prompt
+2017 TTTo2L2Nu_part1of2 41480 43.391513 ttg_prompt prompt
+2017 TTTo2L2Nu_part2of2 41480 43.908487 ttg_prompt prompt
+2018 TTTo2L2Nu_part1of4 59830 21.720068 ttg_prompt prompt
+2018 TTTo2L2Nu_part2of4 59830 21.895852 ttg_prompt prompt
+2018 TTTo2L2Nu_part3of4 59830 21.926345 ttg_prompt prompt
+2018 TTTo2L2Nu_part4of4 59830 21.757736 ttg_prompt prompt

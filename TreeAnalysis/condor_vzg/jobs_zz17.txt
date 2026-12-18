@@ -1,0 +1,4 @@
+2017 ZZTo2Q2L_part1of2 41480 1.848456 zz17_nonprompt nonPrompt
+2017 ZZTo2Q2L_part2of2 41480 1.827544 zz17_nonprompt nonPrompt
+2017 ZZTo2Q2L_part1of2 41480 1.848456 zz17_all all
+2017 ZZTo2Q2L_part2of2 41480 1.827544 zz17_all all
