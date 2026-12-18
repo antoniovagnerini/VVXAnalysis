@@ -1,0 +1,708 @@
+<?xml version="1.0"?>
+<MethodSetup Method="BDT::BDT">
+  <GeneralInfo>
+    <Info name="TMVA Release" value="4.2.1 [262657]"/>
+    <Info name="ROOT Release" value="6.40/00 [403456]"/>
+    <Info name="Creator" value="export_tmva_xml.py from XGBoost model v5_noHT_f1 (trained on fold 0, apply to fold 1)"/>
+    <Info name="AnalysisType" value="Classification"/>
+  </GeneralInfo>
+  <Options>
+    <Option name="VarTransform" modified="No">None</Option>
+    <Option name="NTrees" modified="Yes">30</Option>
+    <Option name="MaxDepth" modified="Yes">3</Option>
+    <Option name="BoostType" modified="Yes">Grad</Option>
+    <Option name="UseYesNoLeaf" modified="No">True</Option>
+    <Option name="NodePurityLimit" modified="No">5.000000e-01</Option>
+  </Options>
+  <Variables NVar="14">
+    <Variable VarIndex="0" Expression="ptJ1" Label="ptJ1" Title="ptJ1" Unit="" Internal="ptJ1" Type="D" Min="3.00000095e+01" Max="2.43487640e+02"/>
+    <Variable VarIndex="1" Expression="ptjj" Label="ptjj" Title="ptjj" Unit="" Internal="ptjj" Type="D" Min="4.76181670e-02" Max="9.02841353e+02"/>
+    <Variable VarIndex="2" Expression="ptGamma" Label="ptGamma" Title="ptGamma" Unit="" Internal="ptGamma" Type="D" Min="2.00000102e+01" Max="1.31645929e+03"/>
+    <Variable VarIndex="3" Expression="mllPh" Label="mllPh" Title="mllPh" Unit="" Internal="mllPh" Type="D" Min="2.69420211e+01" Max="2.87170383e+03"/>
+    <Variable VarIndex="4" Expression="deltaR_J0Gamma" Label="deltaR_J0Gamma" Title="deltaR_J0Gamma" Unit="" Internal="deltaR_J0Gamma" Type="D" Min="4.00058371e-01" Max="7.49086479e+00"/>
+    <Variable VarIndex="5" Expression="deltaR_J1Gamma" Label="deltaR_J1Gamma" Title="deltaR_J1Gamma" Unit="" Internal="deltaR_J1Gamma" Type="D" Min="4.00001719e-01" Max="7.49352445e+00"/>
+    <Variable VarIndex="6" Expression="dPhiZG" Label="dPhiZG" Title="dPhiZG" Unit="" Internal="dPhiZG" Type="D" Min="6.88728462e-06" Max="3.14158225e+00"/>
+    <Variable VarIndex="7" Expression="recoVMass" Label="recoVMass" Title="recoVMass" Unit="" Internal="recoVMass" Type="D" Min="5.00000140e+01" Max="1.19999858e+02"/>
+    <Variable VarIndex="8" Expression="dRLG" Label="dRLG" Title="dRLG" Unit="" Internal="dRLG" Type="D" Min="1.40894702e-04" Max="5.12521199e+00"/>
+    <Variable VarIndex="9" Expression="PhMVAId" Label="PhMVAId" Title="PhMVAId" Unit="" Internal="PhMVAId" Type="D" Min="-9.99675512e-01" Max="9.91384625e-01"/>
+    <Variable VarIndex="10" Expression="J0Girth" Label="J0Girth" Title="J0Girth" Unit="" Internal="J0Girth" Type="D" Min="9.50007662e-04" Max="3.66018469e-01"/>
+    <Variable VarIndex="11" Expression="J1Girth" Label="J1Girth" Title="J1Girth" Unit="" Internal="J1Girth" Type="D" Min="2.94950586e-03" Max="4.29638101e-01"/>
+    <Variable VarIndex="12" Expression="J0DeepProb_uds/(J0DeepProb_uds+J0DeepProb_g)" Label="j0_btagDeepFlavQG" Title="j0_btagDeepFlavQG" Unit="" Internal="j0_btagDeepFlavQG" Type="F" Min="2.10686512e-02" Max="9.02275562e-01"/>
+    <Variable VarIndex="13" Expression="J1DeepProb_uds/(J1DeepProb_uds+J1DeepProb_g)" Label="j1_btagDeepFlavQG" Title="j1_btagDeepFlavQG" Unit="" Internal="j1_btagDeepFlavQG" Type="F" Min="2.33095214e-02" Max="8.74856412e-01"/>
+  </Variables>
+  <Spectators NSpec="0"/>
+  <Classes NClass="2">
+    <Class Name="Signal" Index="0"/>
+    <Class Name="Background" Index="1"/>
+  </Classes>
+  <Transformations NTransformations="0"/>
+  <MVAPdfs/>
+  <Weights NTrees="30" AnalysisType="1">
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="0">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="-6.73540353775024414e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="9" Cut="-8.54728162288665771e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="0" Cut="5.67908744812011719e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.2526608500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.1306761000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="0" Cut="4.71402549743652344e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.1080039500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="9.2115879999999997e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="8" Cut="4.12602163851261139e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="0" Cut="4.54966850280761719e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.7585363499999999e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.1250881499999999e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="9" Cut="-1.15239076316356659e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="9.4106549999999997e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="2.4419040000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="1">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="-7.81577110290527344e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="3" Cut="1.02917083740234375e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="6.8131970000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="11" Cut="1.21861658990383148e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.1279347500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.8294103500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="8" Cut="4.12602163851261139e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="3" Cut="1.21832466125488281e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.4559110000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.1206246500000001e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="9" Cut="-2.93981820344924927e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.1876454999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.8074180000000001e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="2">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="-6.04708135128021240e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="9" Cut="-9.44370985031127930e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="1" Cut="1.26162666320800781e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.5036641000000001e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-8.0681500000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="2" Cut="3.34662170410156250e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.0727972000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="4.8191930000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="8" Cut="4.12602163851261139e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="1" Cut="8.30911483764648438e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.8517470000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.2239622500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="3" Cut="1.38782363891601562e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="8.3391024999999994e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.6936105000000001e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="3">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="-5.46229600906372070e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="8" Cut="2.46653750538825989e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.7400972500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="10" Cut="7.86732137203216553e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.7048727500000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.1357183000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="8" Cut="4.12602163851261139e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="1" Cut="7.44361648559570312e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.6645282500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.0283763000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="0" Cut="3.82044906616210938e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="6.3834020000000005e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.4496107499999999e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="4">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="-8.32991957664489746e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="11" Cut="1.17555089294910431e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="12" Cut="3.25335383415222168e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.4673219999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.7484405000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="4" Cut="1.51327407360076904e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.1355395000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.1525124500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="8" Cut="4.12602163851261139e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="0" Cut="4.12972946166992188e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.4414091500000001e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.4561290000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="2" Cut="3.19499626159667969e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="2.1439058500000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.1982297000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="5">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="-1.15239076316356659e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="0" Cut="4.42040367126464844e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="2" Cut="5.40078353881835938e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.0310109000000001e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.6386280000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="9" Cut="-9.52427029609680176e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.1713030000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.4587210000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="3" Cut="1.36675918579101562e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="11" Cut="1.32952615618705750e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="4.9337279999999997e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.4240329999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="11" Cut="1.60273730754852295e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.3575984999999999e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.6871410000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="6">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="2.07308769226074219e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="10" Cut="1.06549695134162903e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="4" Cut="2.88425898551940918e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.8221579999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.5221299999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="2" Cut="1.12025367736816406e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-8.9201644999999996e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.2276507500000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="8" Cut="4.91650290787220001e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="6" Cut="7.12895274162292480e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.0862500000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.4740998999999999e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="3" Cut="9.96280899047851562e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.9835179999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.1187437000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="7">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="-9.56725299358367920e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="0" Cut="5.51093826293945312e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="4" Cut="2.63311719894409180e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.7553537499999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-9.4634255000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="13" Cut="1.87392994761466980e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.0788485000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="5.2871957499999997e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="0" Cut="3.87117424011230469e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="7" Cut="1.03302665710449219e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-8.0385039999999997e-04" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.2056173500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="7" Cut="6.61633834838867188e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.7548102500000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="8.3654605000000007e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="8">
+      <Node pos="s" depth="0" NCoef="0" IVar="11" Cut="1.21861658990383148e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="9" Cut="-9.62618350982666016e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="5" Cut="3.05302548408508301e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.1625573000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-8.6051954999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="1" Cut="1.14989036560058594e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.4548006999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.1278210000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="9" Cut="6.60044610500335693e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="8" Cut="1.04335844516754150e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.5145060000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.1561560000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="3" Cut="1.33702392578125000e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.2606927500000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.8640975000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="9">
+      <Node pos="s" depth="0" NCoef="0" IVar="10" Cut="1.06549695134162903e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="7" Cut="1.00094276428222656e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="7" Cut="6.88857727050781250e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.7566507000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.4301300000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="1" Cut="1.73914733886718750e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.2125487499999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="4.9824546999999997e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="5" Cut="3.27511024475097656e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="2" Cut="5.54623374938964844e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.3363695000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="2.7710776999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="0" Cut="3.62523536682128906e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.3841366999999999e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.4613204999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="10">
+      <Node pos="s" depth="0" NCoef="0" IVar="12" Cut="2.15953543782234192e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="7" Cut="9.63282394409179688e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="9" Cut="-3.70403707027435303e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.0051257000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.2763078500000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="4" Cut="2.05013108253479004e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.2834907999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.0756292000000001e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="1" Cut="1.03229156494140625e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="4" Cut="2.70613384246826172e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.1301725000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.6009065000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="7" Cut="6.61633834838867188e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.1707105000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.7743419999999994e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="11">
+      <Node pos="s" depth="0" NCoef="0" IVar="11" Cut="1.39709085226058960e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="7" Cut="1.07985549926757812e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="7" Cut="6.61633834838867188e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.3158248000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="4.4446237499999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="2" Cut="2.84274120330810547e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.1495843500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.9631963000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="2" Cut="2.62856884002685547e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="8" Cut="5.12561142444610596e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.3649580000000004e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-9.2798130000000006e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="4" Cut="1.65944969654083252e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="5.2167600000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.9124165000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="12">
+      <Node pos="s" depth="0" NCoef="0" IVar="12" Cut="1.03842616081237793e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="13" Cut="3.03644508123397827e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="9" Cut="5.11854663491249084e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.0111207500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.5993061999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="1" Cut="1.03229156494140625e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.4514565000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.8636012500000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="4" Cut="3.56657075881958008e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="3" Cut="2.08502700805664062e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.7477869999999998e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="6.0512854999999997e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="9" Cut="7.39127397537231445e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.4057460000000006e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="8.1652400000000007e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="13">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="-9.78154718875885010e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="5" Cut="2.62308669090270996e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="1" Cut="8.30911483764648438e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.3948630000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.6687857000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="2" Cut="9.48011550903320312e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.9563544999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.9883867499999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="8" Cut="3.16302776336669922e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="5" Cut="2.59307599067687988e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.3126264999999996e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.3157975000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="8" Cut="1.04335844516754150e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.2435896000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="6.8497530000000001e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="14">
+      <Node pos="s" depth="0" NCoef="0" IVar="2" Cut="5.21890563964843750e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="8" Cut="1.04335844516754150e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="3" Cut="1.06826202392578125e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.2860635000000001e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.4636225000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="3" Cut="9.54514389038085938e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.4647476500000002e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-9.7653085000000001e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="9" Cut="-9.85958516597747803e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="12" Cut="3.28569978475570679e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.6357935000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.4269532499999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="8" Cut="5.23521304130554199e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.6832975000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.4777154999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="15">
+      <Node pos="s" depth="0" NCoef="0" IVar="13" Cut="2.47365444898605347e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="3" Cut="4.38897216796875000e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="9" Cut="6.18541479110717773e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.3435912500000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="9.8008464999999999e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.5953514999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="5" Cut="3.69209051132202148e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="7" Cut="1.02179840087890625e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="4.4063014999999997e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.2116364999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="0" Cut="4.38397865295410156e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-9.1815220000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="9.0104239999999995e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="16">
+      <Node pos="s" depth="0" NCoef="0" IVar="12" Cut="3.80084216594696045e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="3" Cut="1.84744277954101562e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="8" Cut="1.04335844516754150e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.1127814999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.6951830000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="9" Cut="-9.78906691074371338e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.0876620000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.5873532499999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="4" Cut="2.27063608169555664e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="7" Cut="9.79519577026367188e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.9170525000000005e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="6.4059679999999997e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="7" Cut="6.88857727050781250e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.9271257500000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.2640017999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="17">
+      <Node pos="s" depth="0" NCoef="0" IVar="0" Cut="3.61616744995117188e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="4" Cut="2.05013108253479004e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="2" Cut="3.51629180908203125e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.9138090000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.5760729999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="7" Cut="6.68679428100585938e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-9.3319170000000007e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.2062010000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="13" Cut="1.47618412971496582e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="7" Cut="1.00587104797363281e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-9.9506144999999997e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.6522040000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="1" Cut="1.69728363037109375e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.8801478500000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.4224940000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="18">
+      <Node pos="s" depth="0" NCoef="0" IVar="5" Cut="2.89703989028930664e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="13" Cut="3.60646843910217285e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="2" Cut="2.68490352630615234e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.5970105000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.1094392999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="1" Cut="5.62819976806640625e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.4401718499999999e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="5.4307685000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="7" Cut="5.84399795532226562e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.1078003000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="7" Cut="1.04743377685546875e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.3651562500000002e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.5873645000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="19">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="6.60044610500335693e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="3" Cut="1.09871620178222656e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="8" Cut="9.75913852453231812e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.2822654999999999e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.3354163500000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="2" Cut="2.80070266723632812e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.4326710000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.7105951999999999e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="3" Cut="9.79266891479492188e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="8" Cut="1.04335844516754150e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="9.4710285000000005e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.0911010000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="8" Cut="6.92857280373573303e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.0010349000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.7907235000000005e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="20">
+      <Node pos="s" depth="0" NCoef="0" IVar="12" Cut="9.10535454750061035e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="4" Cut="2.80386185646057129e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="7" Cut="9.17846908569335938e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.3687550000000002e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.4054369999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.6349614999999996e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="7" Cut="1.15125747680664062e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="0" Cut="3.76440544128417969e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-8.9148319999999993e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="2.4364440000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.0486640000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="21">
+      <Node pos="s" depth="0" NCoef="0" IVar="2" Cut="1.52426300048828125e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="9" Cut="-9.85396921634674072e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="7" Cut="1.04743377685546875e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.2812063000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-8.0807400000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="8" Cut="4.91650290787220001e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.8288415000000005e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="9.8904024999999993e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="6" Cut="2.59642982482910156e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.0842826000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.0372726000000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="22">
+      <Node pos="s" depth="0" NCoef="0" IVar="5" Cut="2.30815720558166504e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="10" Cut="5.92906996607780457e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="7" Cut="9.33774185180664062e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="8.3050244999999995e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.0248315000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="2" Cut="1.19823913574218750e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.6868632500000002e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.8348205000000004e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="10" Cut="3.82140129804611206e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.0290169999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="7" Cut="6.12368164062500000e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.2473124999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.0678421000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="23">
+      <Node pos="s" depth="0" NCoef="0" IVar="13" Cut="6.65068447589874268e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="4" Cut="2.05013108253479004e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="12" Cut="5.38320541381835938e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="5.1944479999999999e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="5.0110815000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="1" Cut="1.22597030639648438e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.3852285000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.1505629999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="1" Cut="8.03802719116210938e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.0308840999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="8" Cut="1.58719336986541748e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="5.4048094999999997e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="9.0168120000000004e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="24">
+      <Node pos="s" depth="0" NCoef="0" IVar="7" Cut="9.63282394409179688e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="7" Cut="7.25226516723632812e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="4" Cut="3.04537725448608398e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-8.7062679999999996e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.9963195000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="13" Cut="1.36176705360412598e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.0802780000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.2654206999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="2" Cut="2.31873302459716797e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.8086414999999997e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="4" Cut="2.55890607833862305e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="5.0495334999999999e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.9859917000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="25">
+      <Node pos="s" depth="0" NCoef="0" IVar="9" Cut="6.60044610500335693e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="3" Cut="1.09871620178222656e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="9" Cut="-3.70403707027435303e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.0730848500000000e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.0958380000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="2" Cut="2.48273735046386719e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.0071150000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.3831599999999997e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="3" Cut="9.54514389038085938e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="8" Cut="1.04335844516754150e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.4830190000000005e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.0754998999999999e-01" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="8" Cut="4.80571389198303223e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.2412590000000002e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="6.1263907499999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="26">
+      <Node pos="s" depth="0" NCoef="0" IVar="1" Cut="2.52879180908203125e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="2" Cut="2.74013843536376953e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-7.5281539999999994e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="9" Cut="-8.94685983657836914e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.9754939999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="7.6486734999999997e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="7" Cut="5.58623962402343750e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.7562679999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="12" Cut="7.61943757534027100e-02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-3.7993955000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="1.0642253000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="27">
+      <Node pos="s" depth="0" NCoef="0" IVar="5" Cut="4.08392906188964844e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="9" Cut="-9.85396921634674072e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="3" Cut="1.34653839111328125e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.1669219999999998e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.6061468000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="1" Cut="2.24642303466796875e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="6.3955024999999997e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="6.5875164999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="0" Cut="3.74551353454589844e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-8.4013925000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          <Node pos="r" depth="2" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.2231238000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="28">
+      <Node pos="s" depth="0" NCoef="0" IVar="7" Cut="9.63282394409179688e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="7" Cut="7.25226516723632812e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="10" Cut="1.56262338161468506e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.2840674999999997e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.5530492000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="11" Cut="1.98206901550292969e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="2.0593292999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.6015790000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="0" Cut="3.62523536682128906e+01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="3" Cut="1.78356506347656250e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-6.1393045000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.3964198500000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="7" Cut="1.15125747680664062e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="3.1755072999999998e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-5.1760779999999999e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+      </Node>
+    </BinaryTree>
+    <BinaryTree type="DecisionTree" boostWeight="1.0000000000000000e+00" itree="29">
+      <Node pos="s" depth="0" NCoef="0" IVar="2" Cut="2.10527832031250000e+02" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+        <Node pos="l" depth="1" NCoef="0" IVar="12" Cut="6.81252062320709229e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+          <Node pos="l" depth="2" NCoef="0" IVar="4" Cut="3.67253851890563965e+00" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-2.6532445000000001e-03" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-4.6902995000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+          <Node pos="r" depth="2" NCoef="0" IVar="9" Cut="-9.72088456153869629e-01" cType="1" res="0.0000000000000000e+00" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="0">
+            <Node pos="l" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="-1.0687575000000000e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+            <Node pos="r" depth="3" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="4.0516030000000001e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+          </Node>
+        </Node>
+        <Node pos="r" depth="1" NCoef="0" IVar="-1" Cut="0.0000000000000000e+00" cType="1" res="6.4696080000000003e-02" rms="0.0000000000000000e+00" purity="5.0000000000000000e-01" nType="-99"/>
+      </Node>
+    </BinaryTree>
+  </Weights>
+</MethodSetup>
