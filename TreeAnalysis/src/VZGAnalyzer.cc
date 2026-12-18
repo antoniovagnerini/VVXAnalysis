@@ -1256,12 +1256,13 @@ Bool_t VZGAnalyzer::cut(Int_t n, phys::Boson<phys::Jet> recoV, phys::Jet recoFJ,
 
 void VZGAnalyzer::analyze()
 { // It's the only member function running each event.
-  { // UL jet veto maps (2018 includes HEM15/16; data and MC): veto the event if a jet with loose ID and EM fraction < 0.9 is in a vetoed region
+  { // UL jet veto maps (2018 includes HEM15/16; data and MC): veto the event if a jet with pT > 15 GeV and loose ID is in a vetoed region.
+    // No EM-fraction requirement: the ntuple EM fractions are not usable (-9999 in data, not fractions in MC); ntuple jets are lepton-cleaned.
     const auto vmap = gVetoSet->at(gVetoTag);
     const std::string yr = std::to_string(year) + subEra_;
     bool vetoed = false;
     for (const auto& jt : *jets) {
-      if (!(jt.pt() > 15 && jt.passLooseJetID() && jt.chargedEmEnergyFraction() + jt.neutralEmEnergyFraction() < 0.9)) continue;
+      if (!(jt.pt() > 15 && jt.passLooseJetID())) continue;
       theHistograms->fill("JME_jet_etaphi_preveto_" + yr, "jets before veto;#eta;#phi", 100, -5.0, 5.0, 72, -M_PI, M_PI, jt.eta(), jt.phi(), theWeight*LumiSF);
       const double e = jt.eta(), f = jt.phi();
       if (vmap->evaluate({std::string("jetvetomap"), e, f}) > 0) vetoed = true;
@@ -1269,7 +1270,7 @@ void VZGAnalyzer::analyze()
     theHistograms->fill("JME_veto_" + yr, "0 kept, 1 vetoed (unweighted)", 2, -0.5, 1.5, vetoed ? 1. : 0., 1.);
     if (vetoed) return;
     for (const auto& jt : *jets) {
-      if (!(jt.pt() > 15 && jt.passLooseJetID() && jt.chargedEmEnergyFraction() + jt.neutralEmEnergyFraction() < 0.9)) continue;
+      if (!(jt.pt() > 15 && jt.passLooseJetID())) continue;
       const double w = theWeight*LumiSF;
       theHistograms->fill("JME_jet_etaphi_postveto_" + yr, "jets after veto;#eta;#phi", 100, -5.0, 5.0, 72, -M_PI, M_PI, jt.eta(), jt.phi(), w);
       theHistograms->fill("JME_jet_pt_" + yr, "jet p_{T} after veto;p_{T} [GeV]", 50, 0., 500., jt.pt(), w);
