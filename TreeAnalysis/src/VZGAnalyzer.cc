@@ -2027,6 +2027,8 @@ void VZGAnalyzer::analyze()
 }
 
 
+extern int gFeat2_promptPhExists, gFeat2_phGenPrompt, gFeat2_phWP, gFeat2_sameSRph;
+extern Long64_t gFeat2_evt;
 void VZGAnalyzer::fillFeatTree(FeatList &list, bool &passingPresel )
 {
   
@@ -2389,6 +2391,27 @@ void VZGAnalyzer::fillFeatTree(FeatList &list, bool &passingPresel )
   list.f_J1QGL=recoV.daughter(1).qgLikelihood()   ;
 
   list.f_HT=lljjPh.Pt();
+  // ---- STUDY (feat2): flags for BDT retraining ----
+  // promptPhExists: event-level card definition (gen photon pT>15 |eta|<2.4 with isPrompt);
+  // phGenPrompt: training photon within dR<0.1 of such a gen photon; phWP: 2 wp80, 1 wp90!wp80, 0 fails;
+  // sameSRph: training photon == SR photon (most energetic wp90, FSR-recovered removed).
+  {
+    int pExists = 0, gMatch = 0;
+    if(theSampleInfo.isMC()){
+      for (auto p : *genParticles)
+        if (p.id() == 22 && KinematicsOK(p, 15, 2.4) && p.genStatusFlags().test(phys::isPrompt)){
+          pExists = 1;
+          if (physmath::deltaR(p, mostEnergeticPhoton) < 0.1) gMatch = 1;
+        }
+    }
+    gFeat2_promptPhExists = pExists;
+    gFeat2_phGenPrompt = gMatch;
+    gFeat2_phWP = mostEnergeticPhoton.passMVA(Photon::MVAwp::wp80) ? 2 : (mostEnergeticPhoton.passMVA(Photon::MVAwp::wp90) ? 1 : 0);
+    std::vector<phys::Photon> srPh;
+    PhotonSelection(&srPh);
+    gFeat2_sameSRph = (srPh.size() > 0 && physmath::deltaR(srPh[0], mostEnergeticPhoton) < 0.001) ? 1 : 0;
+    gFeat2_evt = event;
+  }
   passingPresel=true;
 }
 

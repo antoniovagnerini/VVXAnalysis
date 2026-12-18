@@ -326,6 +326,10 @@ Long64_t EventAnalyzer::LoadTree(Long64_t entry){
 }
 
 
+// STUDY (feat2): extra featureTree flags, globals because the build takes headers from the main checkout
+int gFeat2_promptPhExists = 0, gFeat2_phGenPrompt = 0, gFeat2_phWP = 0, gFeat2_sameSRph = 0;
+Long64_t gFeat2_evt = 0;
+
 void EventAnalyzer::InitOut(FeatList &list, TTree *tree){
   if (!tree) return;
   theFeatTree = tree;
@@ -439,6 +443,11 @@ void EventAnalyzer::InitOut(FeatList &list, TTree *tree){
   tree->Branch("mjjG",  &list.f_mjjG, "mjjG/D");
 
   tree->Branch("HT",  &list.f_HT, "HT/D");
+  tree->Branch("promptPhExists", &gFeat2_promptPhExists, "promptPhExists/I");
+  tree->Branch("phGenPrompt", &gFeat2_phGenPrompt, "phGenPrompt/I");
+  tree->Branch("phWP", &gFeat2_phWP, "phWP/I");
+  tree->Branch("sameSRph", &gFeat2_sameSRph, "sameSRph/I");
+  tree->Branch("evt", &gFeat2_evt, "evt/L");
     
 }
 
