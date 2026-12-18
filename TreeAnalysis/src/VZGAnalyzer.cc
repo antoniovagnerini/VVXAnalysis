@@ -1815,8 +1815,8 @@ void VZGAnalyzer::analyze()
   PhEffSF=1.;
   PhEffSFUnc=0.;
   if(theSampleInfo.isMC()){
-    PhEffSF    = getPhotonEffSF_MVA(    selectedphotons.at(0), Photon::MVAwp::wp90);
-    PhEffSFUnc = getPhotonEffSFUnc_MVA( selectedphotons.at(0), Photon::MVAwp::wp90);
+    PhEffSF    = getPhotonEffSF_MVA(    selectedphotons.at(0), Photon::MVAwp::wp80);
+    PhEffSFUnc = getPhotonEffSFUnc_MVA( selectedphotons.at(0), Photon::MVAwp::wp80);
     //weight=theWeight*LumiSF*PhEffSF;
   }
   //__________________________________________________________//
@@ -2699,7 +2699,7 @@ void VZGAnalyzer::PhotonSelection(std::vector<phys::Photon> *phot)
     
   for (auto p : *photons){
     bool isFsrPh=false;
-    if (p.id() == 22 && KinematicsOK(p, 20, 2.4) && !p.hasPixelSeed() && p.passElectronVeto() && p.passMVA(Photon::MVAwp::wp90)){//photon would pass signal selection
+    if (p.id() == 22 && KinematicsOK(p, 20, 2.4) && !p.hasPixelSeed() && p.passElectronVeto() && p.passMVA(Photon::MVAwp::wp80)){ // SR photon: MVA wp80 (was wp90)
       if(fsrRecovered.size()<1) phot->push_back(p);
       else{
 	for(auto fsr : fsrRecovered){
